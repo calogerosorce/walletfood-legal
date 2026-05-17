@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WalletFood — Documenti Legali</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #F9FAFB; color: #111827; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .container { max-width: 480px; width: 100%; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .logo { font-size: 64px; margin-bottom: 16px; }
+    .app-name { font-size: 36px; font-weight: 900; color: #1C4B2D; letter-spacing: -1px; margin-bottom: 8px; }
+    .tagline { font-size: 15px; color: #6B7280; font-weight: 600; }
+    .card { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 32px rgba(0,0,0,0.08); margin-bottom: 16px; border: 1px solid #E5E7EB; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,0,0,0.12); }
+    .card a { display: flex; align-items: center; padding: 24px; text-decoration: none; gap: 16px; }
+    .card-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+    .card-icon.green { background: #D1FAE5; }
+    .card-icon.blue { background: #DBEAFE; }
+    .card-content { flex: 1; }
+    .card-title { font-size: 18px; font-weight: 800; color: #111827; margin-bottom: 4px; }
+    .card-subtitle { font-size: 13px; color: '#6B7280'; font-weight: 600; line-height: 18px; }
+    .card-arrow { font-size: 22px; color: #D1D5DB; font-weight: 300; }
+    .card.privacy .card-title { color: #1C4B2D; }
+    .card.terms .card-title { color: #2563EB; }
+    .card.privacy { border-left: 4px solid #1C4B2D; }
+    .card.terms { border-left: 4px solid #2563EB; }
+    .footer { text-align: center; margin-top: 32px; }
+    .footer p { font-size: 12px; color: #9CA3AF; line-height: 20px; }
+    .footer a { color: #1C4B2D; font-weight: 700; text-decoration: none; }
+    .badge { display: inline-block; background: #D1FAE5; color: #065F46; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-bottom: 20px; }
+    .updated { font-size: 12px; color: #9CA3AF; font-weight: 600; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🍽️</div>
+      <h1 class="app-name">WalletFood</h1>
+      <p class="tagline">Gestisci il tuo frigo, riduci gli sprechi</p>
+      <div style="margin-top: 16px;">
+        <span class="badge">📄 Documenti Legali</span>
+      </div>
+    </div>
+
+    <!-- Privacy Policy -->
+    <div class="card privacy">
+      <a href="privacy-policy.html">
+        <div class="card-icon green">🔒</div>
+        <div class="card-content">
+          <div class="card-title">Informativa sulla Privacy</div>
+          <p class="card-subtitle" style="color: #6B7280;">Come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali in conformità al GDPR.</p>
+          <p class="updated">Aggiornata: Maggio 2026</p>
+        </div>
+        <div class="card-arrow">›</div>
+      </a>
+    </div>
+
+    <!-- Termini e Condizioni -->
+    <div class="card terms">
+      <a href="terms-and-conditions.html">
+        <div class="card-icon blue">📋</div>
+        <div class="card-content">
+          <div class="card-title">Termini e Condizioni</div>
+          <p class="card-subtitle" style="color: #6B7280;">Le regole di utilizzo dell'applicazione, i piani di abbonamento e i tuoi diritti come utente.</p>
+          <p class="updated">Aggiornati: Maggio 2026</p>
+        </div>
+        <div class="card-arrow">›</div>
+      </a>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 WalletFood — Calogero Sorce<br>
+      Favara (AG), Italia<br>
+      <a href="mailto:wallet.food1@gmail.com">wallet.food1@gmail.com</a></p>
+      <p style="margin-top: 12px;">Documenti redatti in conformità al<br>Regolamento UE 2016/679 (GDPR) e al D.Lgs. 206/2005</p>
+    </div>
+  </div>
+</body>
+</html>
