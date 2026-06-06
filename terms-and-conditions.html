@@ -17,6 +17,7 @@
     p { color: #4B5563; margin-bottom: 12px; font-size: 15px; }
     ul { color: #4B5563; padding-left: 20px; margin-bottom: 12px; }
     li { margin-bottom: 6px; font-size: 15px; }
+    a { color: #1C4B2D; }
     .highlight { background: #F0FDF4; border-left: 4px solid #1C4B2D; padding: 16px; border-radius: 8px; margin: 16px 0; }
     .highlight p { margin: 0; color: #065F46; font-weight: 600; }
     .warning { background: #FEF3C7; border-left: 4px solid #F59E0B; padding: 16px; border-radius: 8px; margin: 16px 0; }
@@ -29,10 +30,22 @@
     .contact-box a { color: #fff; font-weight: 700; }
     .badge { display: inline-block; background: #D1FAE5; color: #065F46; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
     .footer { text-align: center; color: #9CA3AF; font-size: 13px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #E5E7EB; }
+
+    /* Tabelle responsive: tabella su desktop, schede impilate su mobile */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-    th { background: #F0FDF4; color: #1C4B2D; font-weight: 800; padding: 12px; text-align: left; border: 1px solid #D1FAE5; }
+    th { background: #F0FDF4; color: #1C4B2D; font-weight: 800; padding: 12px; text-align: left; border: 1px solid #D1FAE5; font-size: 14px; }
     td { padding: 10px 12px; border: 1px solid #E5E7EB; color: #4B5563; font-size: 14px; vertical-align: top; }
-    tr:nth-child(even) td { background: #F9FAFB; }
+    tbody tr:nth-child(even) td { background: #F9FAFB; }
+    @media (max-width: 600px) {
+      table, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr { margin-bottom: 14px; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; }
+      td { border: none; border-bottom: 1px solid #F3F4F6; padding: 10px 14px; }
+      td:last-child { border-bottom: none; }
+      td::before { content: attr(data-label); display: block; font-weight: 800; color: #1C4B2D; font-size: 12px; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 4px; }
+      tbody tr:nth-child(even) td { background: #fff; }
+    }
   </style>
 </head>
 <body>
@@ -40,7 +53,7 @@
     <div class="header">
       <h1>🍽️ WalletFood</h1>
       <p>Termini e Condizioni di Utilizzo</p>
-      <p style="margin-top: 8px;">Ultimo aggiornamento: Maggio 2026</p>
+      <p style="margin-top: 8px;">Ultimo aggiornamento: Giugno 2026</p>
     </div>
 
     <div class="section">
@@ -97,57 +110,58 @@
       <h2>4. Piani di abbonamento e prezzi</h2>
       <p>WalletFood è disponibile nei seguenti piani:</p>
 
+      <div class="table-wrap">
       <table>
-        <tr>
-          <th>Piano</th>
-          <th>Prezzo</th>
-          <th>Scontrini/mese</th>
-          <th>Funzionalità</th>
-        </tr>
-        <tr>
-          <td><strong>Free</strong></td>
-          <td>Gratuito</td>
-          <td>2</td>
-          <td>Funzionalità base</td>
-        </tr>
-        <tr>
-          <td><strong>Plus</strong></td>
-          <td>€0,99/mese o €9,99/anno</td>
-          <td>10</td>
-          <td>Analisi AI scontrini, notifiche, statistiche</td>
-        </tr>
-        <tr>
-          <td><strong>Premium</strong></td>
-          <td>€2,99/mese o €24,99/anno</td>
-          <td>50</td>
-          <td>Tutto il Plus + Ricette AI anti-spreco</td>
-        </tr>
+        <thead>
+          <tr>
+            <th>Piano</th>
+            <th>Prezzo</th>
+            <th>Scontrini/mese</th>
+            <th>Funzionalità</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Piano"><strong>Free</strong></td>
+            <td data-label="Prezzo">Gratuito</td>
+            <td data-label="Scontrini/mese">2</td>
+            <td data-label="Funzionalità">Funzionalità base</td>
+          </tr>
+          <tr>
+            <td data-label="Piano"><strong>Plus</strong></td>
+            <td data-label="Prezzo">€0,99/mese o €9,99/anno</td>
+            <td data-label="Scontrini/mese">10</td>
+            <td data-label="Funzionalità">Analisi AI scontrini, notifiche, statistiche</td>
+          </tr>
+          <tr>
+            <td data-label="Piano"><strong>Premium</strong></td>
+            <td data-label="Prezzo">€2,99/mese o €24,99/anno</td>
+            <td data-label="Scontrini/mese">50</td>
+            <td data-label="Funzionalità">Tutto il Plus + Ricette AI anti-spreco</td>
+          </tr>
+        </tbody>
       </table>
+      </div>
 
-      <p>I prezzi indicati sono comprensivi di IVA ove applicabile. Il Titolare si riserva il diritto di modificare i prezzi previo avviso di almeno 30 giorni agli utenti abbonati.</p>
+      <p>I prezzi sono comprensivi di IVA ove applicabile. Il prezzo finale e la valuta effettivamente applicati sono quelli mostrati al momento dell'acquisto dall'App Store di Apple o da Google Play. Il Titolare si riserva il diritto di modificare i prezzi previo avviso di almeno 30 giorni agli utenti abbonati; la modifica non incide sul periodo già pagato.</p>
 
       <h3>4.1 Rinnovo automatico</h3>
-      <p>Gli abbonamenti Plus e Premium si rinnovano automaticamente alla scadenza del periodo selezionato (mensile o annuale), salvo cancellazione effettuata dall'utente prima della data di rinnovo tramite le impostazioni dell'Applicazione.</p>
+      <p>Gli abbonamenti Plus e Premium si rinnovano automaticamente alla scadenza del periodo selezionato (mensile o annuale), salvo cancellazione effettuata dall'utente prima della data di rinnovo. La cancellazione si effettua dalle impostazioni di gestione abbonamenti del proprio account Apple o Google; l'Applicazione mette a disposizione un collegamento rapido a tale sezione.</p>
 
       <h3>4.2 Gestione abbonamenti</h3>
-      <p>Gli abbonamenti vengono gestiti attraverso i sistemi di acquisto in-app di Google Play (su dispositivi Android) e Apple App Store (su dispositivi iOS). Le condizioni di fatturazione, rimborso e cancellazione sono soggette alle politiche di ciascuna piattaforma.</p>
+      <p>Gli abbonamenti vengono acquistati e gestiti esclusivamente attraverso i sistemi di acquisto in-app di Google Play (su dispositivi Android) e Apple App Store (su dispositivi iOS). Le condizioni di fatturazione, rinnovo, rimborso e recesso sono pertanto soggette anche alle politiche di ciascuna piattaforma.</p>
     </div>
 
     <div class="section">
-      <span class="badge">Diritto di Recesso</span>
-      <h2>5. Rinuncia al diritto di recesso</h2>
-      <div class="important">
-        <p>⚖️ INFORMAZIONE LEGALE IMPORTANTE — LEGGERE ATTENTAMENTE</p>
+      <span class="badge">Recesso e Rimborsi</span>
+      <h2>5. Diritto di recesso e rimborsi</h2>
+      <p>L'utente che agisce come consumatore gode, di norma, del diritto di recesso di 14 giorni per i contratti a distanza, ai sensi degli articoli 52 e seguenti del Codice del Consumo (D.Lgs. 206/2005) e della Direttiva 2011/83/UE.</p>
+      <p>Per la fornitura di contenuti o servizi digitali su supporto non materiale, l'articolo 59, comma 1, lettera o) del Codice del Consumo e l'articolo 16, lettera m) della Direttiva 2011/83/UE prevedono che tale diritto possa non applicarsi qualora l'esecuzione sia iniziata con l'accordo espresso del consumatore e con la sua accettazione della conseguente perdita del diritto di recesso.</p>
+      <div class="highlight">
+        <p>🛒 Poiché gli abbonamenti a WalletFood sono acquistati esclusivamente tramite l'App Store di Apple e Google Play, il relativo consenso all'avvio del servizio, l'eventuale esercizio del diritto di recesso e la gestione dei rimborsi avvengono secondo le procedure e le politiche di tali piattaforme. L'utente è pertanto invitato a fare riferimento, ed eventualmente a presentare richiesta, direttamente ad Apple o Google.</p>
       </div>
-      <p>Ai sensi dell'articolo 59, comma 1, lettera o) del Codice del Consumo (D.Lgs. 206/2005) e dell'articolo 16, lettera m) della Direttiva 2011/83/UE relativa ai diritti dei consumatori, <strong>il diritto di recesso di 14 giorni non si applica</strong> ai contratti di fornitura di contenuto digitale su supporto non materiale, qualora l'esecuzione sia iniziata con il consenso espresso del consumatore e la sua rinuncia al diritto di recesso.</p>
-      <p>Pertanto, confermando l'acquisto di un abbonamento WalletFood e accettando i presenti Termini, l'utente:</p>
-      <ul>
-        <li>Richiede espressamente l'avvio immediato del Servizio digitale</li>
-        <li>Prende atto che, una volta avviato il Servizio, <strong>non potrà esercitare il diritto di recesso di 14 giorni</strong> previsto dalla normativa europea a tutela dei consumatori</li>
-        <li>Rinuncia consapevolmente a tale diritto, in conformità con quanto previsto dall'art. 16(m) della Direttiva 2011/83/UE</li>
-      </ul>
       <div class="warning">
-        <p>⚠️ La cancellazione dell'abbonamento comporta la disattivazione del piano a pagamento alla scadenza del periodo già corrisposto. Non sono previsti rimborsi parziali per il periodo non fruito, salvo diversa disposizione delle piattaforme Google Play o Apple App Store.</p>
+        <p>⚠️ La cancellazione dell'abbonamento comporta la disattivazione del piano a pagamento alla scadenza del periodo già corrisposto. Eventuali rimborsi sono disciplinati dalle politiche di Google Play o Apple App Store. Resta in ogni caso impregiudicato ogni diritto inderogabile spettante all'utente consumatore ai sensi della legge applicabile.</p>
       </div>
     </div>
 
@@ -159,12 +173,12 @@
         <li>Non utilizzare l'Applicazione per scopi illeciti o non autorizzati</li>
         <li>Non tentare di accedere a sezioni dell'Applicazione o del server non destinate all'utente</li>
         <li>Non caricare contenuti offensivi, illeciti o che violino diritti di terzi</li>
-        <li>Non effettuare operazioni di reverse engineering, decompilazione o modifica dell'Applicazione</li>
+        <li>Non effettuare operazioni di reverse engineering, decompilazione o modifica dell'Applicazione, salvo nei limiti consentiti dalla legge</li>
         <li>Non utilizzare sistemi automatizzati (bot, scraper) per accedere al Servizio</li>
         <li>Fornire informazioni veritiere in fase di registrazione</li>
         <li>Mantenere aggiornate le proprie credenziali di accesso</li>
       </ul>
-      <p>Il Titolare si riserva il diritto di sospendere o eliminare l'account dell'utente che violi i presenti Termini, senza preavviso e senza diritto a rimborso.</p>
+      <p>In caso di violazione dei presenti Termini, il Titolare può sospendere o eliminare l'account dell'utente. Ove l'utente agisca come consumatore, tale misura sarà adottata nei limiti consentiti dalla legge e, salvo i casi di violazione grave o di obblighi di legge, previa comunicazione all'utente; resta impregiudicato il diritto dell'utente di contestare il provvedimento.</p>
     </div>
 
     <div class="section">
@@ -176,17 +190,18 @@
     </div>
 
     <div class="section">
-      <span class="badge">Limitazione di Responsabilità</span>
-      <h2>8. Limitazione di responsabilità</h2>
-      <p>WalletFood viene fornita "così com'è" e "come disponibile". Il Titolare non garantisce che il Servizio sia privo di interruzioni, errori o che soddisfi le aspettative specifiche dell'utente.</p>
-      <p>Il Titolare non è responsabile per:</p>
+      <span class="badge">Garanzie e Responsabilità</span>
+      <h2>8. Garanzia legale e limitazione di responsabilità</h2>
+      <p>Nei confronti dell'utente consumatore, si applica la <strong>garanzia legale di conformità</strong> dei contenuti e servizi digitali prevista dal D.Lgs. 170/2021 (di attuazione della Direttiva UE 2019/770). Nessuna disposizione dei presenti Termini limita o esclude tale garanzia né gli altri diritti inderogabili riconosciuti al consumatore dalla legge.</p>
+      <p>Fermo quanto sopra, e nei limiti massimi consentiti dalla legge applicabile, il Servizio viene fornito "così com'è" e "come disponibile". Il Titolare non garantisce che il Servizio sia privo di interruzioni o errori. Il Titolare non è responsabile per:</p>
       <ul>
-        <li>Danni diretti o indiretti derivanti dall'utilizzo o dall'impossibilità di utilizzo dell'Applicazione</li>
+        <li>Danni derivanti dall'utilizzo o dall'impossibilità di utilizzo dell'Applicazione, salvo i casi di dolo o colpa grave</li>
         <li>Errori nell'analisi AI degli scontrini o nelle ricette generate</li>
-        <li>Perdita di dati causata da malfunzionamenti tecnici</li>
+        <li>Perdita di dati causata da malfunzionamenti tecnici non imputabili al Titolare</li>
         <li>Danni causati da accessi non autorizzati all'account dell'utente dovuti a negligenza dell'utente stesso nella custodia delle credenziali</li>
         <li>Interruzioni del Servizio dovute a manutenzione, aggiornamenti o cause di forza maggiore</li>
       </ul>
+      <p>In nessun caso le presenti limitazioni operano per escludere la responsabilità per dolo, colpa grave, morte o lesioni personali, o per i danni che non possono essere esclusi o limitati ai sensi della normativa imperativa applicabile.</p>
       <div class="highlight">
         <p>ℹ️ Le informazioni fornite dall'Applicazione (date di scadenza, analisi AI, ricette) hanno carattere indicativo. L'utente è responsabile delle proprie decisioni alimentari.</p>
       </div>
@@ -199,25 +214,25 @@
       <p>La cancellazione dell'account comporta:</p>
       <ul>
         <li>L'eliminazione definitiva di tutti i dati personali entro 30 giorni dalla richiesta</li>
-        <li>La disattivazione immediata di eventuali abbonamenti attivi, senza rimborso del periodo residuo</li>
+        <li>La cessazione dell'accesso ai piani a pagamento; l'eventuale rinnovo automatico deve comunque essere annullato dall'utente tramite le impostazioni di Apple o Google. Gli eventuali rimborsi sono disciplinati dalle politiche di tali piattaforme</li>
         <li>L'impossibilità di recuperare i dati eliminati</li>
       </ul>
-      <p>Il Titolare si riserva il diritto di sospendere o eliminare account inattivi da più di 24 mesi, previo avviso via email all'indirizzo registrato.</p>
+      <p>Il Titolare si riserva il diritto di sospendere o eliminare account inattivi da più di 24 mesi, previo avviso via email all'indirizzo registrato con congruo anticipo.</p>
     </div>
 
     <div class="section">
       <span class="badge">Modifiche</span>
       <h2>10. Modifiche al Servizio e ai Termini</h2>
-      <p>Il Titolare si riserva il diritto di modificare, sospendere o interrompere il Servizio in qualsiasi momento, con o senza preavviso, senza che ciò comporti responsabilità verso l'utente.</p>
-      <p>I presenti Termini possono essere aggiornati periodicamente. In caso di modifiche sostanziali, l'utente verrà informato tramite notifica nell'Applicazione al successivo accesso. L'utilizzo continuato dell'Applicazione successivamente alla pubblicazione delle modifiche costituisce accettazione dei nuovi Termini.</p>
+      <p>Il Titolare si riserva il diritto di modificare, sospendere o interrompere il Servizio. Qualora le modifiche incidano in modo sostanziale sulle funzionalità a pagamento, ne verrà dato congruo preavviso agli utenti abbonati, fatti salvi i diritti inderogabili del consumatore.</p>
+      <p>I presenti Termini possono essere aggiornati periodicamente. In caso di modifiche sostanziali, l'utente verrà informato tramite notifica nell'Applicazione al successivo accesso. L'utilizzo continuato dell'Applicazione successivamente alla pubblicazione delle modifiche costituisce accettazione dei nuovi Termini; in mancanza di accettazione, l'utente può cessare l'utilizzo del Servizio e cancellare il proprio account.</p>
       <p>La data dell'ultimo aggiornamento è sempre indicata in cima alla presente pagina.</p>
     </div>
 
     <div class="section">
       <span class="badge">Legge Applicabile</span>
       <h2>11. Legge applicabile e foro competente</h2>
-      <p>I presenti Termini sono regolati dalla legge italiana. Per qualsiasi controversia derivante dall'interpretazione o dall'esecuzione dei presenti Termini, è competente il Tribunale di <strong>Agrigento</strong>, fatto salvo il diritto dell'utente consumatore di adire il giudice del luogo in cui risiede o ha il domicilio elettivo, ai sensi dell'art. 66-bis del Codice del Consumo.</p>
-      <p>Per la risoluzione alternativa delle controversie (ADR/ODR), l'utente può accedere alla piattaforma europea di risoluzione online delle controversie all'indirizzo: <a href="https://ec.europa.eu/consumers/odr" target="_blank">https://ec.europa.eu/consumers/odr</a></p>
+      <p>I presenti Termini sono regolati dalla legge italiana. Per qualsiasi controversia derivante dall'interpretazione o dall'esecuzione dei presenti Termini, fatta salva l'applicazione di norme inderogabili più favorevoli, è competente il foro del luogo in cui l'utente consumatore risiede o ha eletto domicilio, ai sensi dell'art. 66-bis del Codice del Consumo.</p>
+      <p>Prima di ricorrere all'autorità giudiziaria, l'utente consumatore può avvalersi delle procedure di risoluzione alternativa delle controversie (ADR) dinanzi agli organismi accreditati ai sensi del Codice del Consumo (artt. 141 e seguenti). L'utente può inoltre contattare il Titolare all'indirizzo wallet.food1@gmail.com per un tentativo di soluzione amichevole.</p>
     </div>
 
     <div class="section">
